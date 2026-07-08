@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+/*
+  Ocula design tokens — light, airy, privacy-first.
+  Base: warm porcelain. Accent: calm sage/pine. Ink only for text
+  and small high-contrast accent moments.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --porcelain: #faf8f4;
+  --mist: #eef2ee;
+  --cloud: #f3f1ec;
+  --sage: #5e8d7c;
+  --sage-soft: #d8e5dd;
+  --pine: #2f5d50;
+  --ink: #1c2321;
+  --ink-soft: #55625d;
+  --ink-faint: #8a958f;
+  --line: #e2ded6;
+
+  --background: var(--porcelain);
+  --foreground: var(--ink);
 }
 
 @theme inline {
+  --color-porcelain: var(--porcelain);
+  --color-mist: var(--mist);
+  --color-cloud: var(--cloud);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-pine: var(--pine);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis owns smooth scrolling */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--sage-soft);
+  color: var(--pine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

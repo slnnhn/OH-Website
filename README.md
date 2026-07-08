@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ocula — Public Website
 
-## Getting Started
+Privacy-first lifestyle support operating system for daily health behavior. Cinematic, light-first marketing site built with Next.js, three.js, GSAP, and Redux Toolkit.
 
-First, run the development server:
+**Live:** https://ocula-site.vercel.app
+
+## Pages
+
+| Route | Description |
+|-------|-------------|
+| `/` | Home — hero, product overview, audiences, trust, demo CTA |
+| `/for-users` | End-user value: support, privacy, optional devices |
+| `/for-care-teams` | Between-visit visibility, permissioned summaries, workflows |
+| `/for-organizations` | Program management, cohort insight, buyer segments |
+| `/how-it-works` | 7-step scroll-driven flow |
+| `/privacy-trust` | Principles + FAQ (FAQPage JSON-LD) |
+| `/devices` | Phone-first, hardware-optional |
+| `/request-demo` | Demo / sales / waitlist / partnership form |
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router), TypeScript, Tailwind CSS v4
+- React Three Fiber + three.js (ambient hero background)
+- GSAP + ScrollTrigger + Lenis (scroll animation)
+- Redux Toolkit (nav state, demo form)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project docs
 
-## Learn More
+Agent workflow artifacts (handoffs, plans, audits) live in [`docs/`](docs/):
 
-To learn more about Next.js, take a look at the following resources:
+- **Handoffs** — subagent task packages with scope and acceptance criteria
+- **Plans** — build and deploy plan
+- **Audits** — PRD verification and orchestration log
+- **Orchestration** — `orchestration/log.db` (SQLite task log)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Connected to Vercel as `ocula-site`. Production deploy:
 
-## Deploy on Vercel
+```bash
+npx vercel deploy --prod
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_SITE_URL` in Vercel env vars when using a custom domain.
